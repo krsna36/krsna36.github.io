@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <script>document.documentElement.className+=' js';try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
-<body class="inner" data-endpaper="trails">
+<body class="inner sq-desk" data-endpaper="trails">
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 
@@ -32,96 +32,169 @@
 <!-- /chrome:header -->
 
 <main id="main">
-  <h1>Side-quests</h1>
-  <p class="lead prose-w">Research is one way of paying attention. Travelling is another—whether work, curiosity or a spontaneous plan drops me somewhere new, I love exploring, collecting new experiences, and crossing paths with different cultures. Out of that come stories, photographs, mountain trails, small moments from the road, songs, and a drawer for whatever fits nowhere else.</p>
-  <ul class="page-index" aria-label="On this page">
-    <li><a href="#fiction">Fiction</a></li>
-    <li><a href="#photography">Photography</a></li>
-    <li><a href="#trails">Trails</a></li>
-    <li><a href="#elsewheres">Little elsewheres</a></li>
-    <li><a href="#music">Music</a></li>
-    <li><a href="#curiosities">Curiosities</a></li>
-  </ul>
-
-  <h2 class="sec" id="fiction">Fiction</h2>
-  <p class="prose-w">I read a lot of philosophy, theology, anthropology and epistemology, mostly to understand how people in other times and places have made sense of things: what they held to be true, or sacred, or worth keeping. Some of that reading refuses to stay as notes and wants to become a story. I don’t decide in advance what shape it takes, or whose story it turns out to be. So far it has made two books, both free to read here, page by page.</p>
-  <div class="grid g-2">
-    <div class="book-card">
-      <a class="cover" href="books/atlas-of-elsewhere.html"><img src="books/covers/atlas-of-elsewhere.jpg" alt="Cover of Atlas of Elsewhere" width="900" height="900" loading="lazy"></a>
-      <div>
-        <h3><a href="books/atlas-of-elsewhere.html">Atlas of Elsewhere</a></h3>
-        <p class="meta">Written 2025–26, in my last year at IIT Madras · illustrated stories</p>
-        <p><i>Perhaps there was never an elsewhere. Only another way of arriving at ourselves.</i> Four stories told to a traveller by strangers, from Sápmi to Tokyo, Montmartre and the Bono, and then her own notebook from Banaras.</p>
-        <p class="meta"><a href="books/atlas-of-elsewhere.html">Read it here →</a></p>
-      </div>
+  <header class="sq-hero">
+    <div>
+      <p class="sq-eyebrow">The traveller’s desk · off the clock</p>
+      <h1>Side-quests</h1>
+      <p class="lead">Research is one way of paying attention. Travelling is another—whether work, curiosity or a spontaneous plan drops me somewhere new, I love exploring, collecting new experiences, and crossing paths with different cultures. Everything laid out below comes from that other half of life.</p>
     </div>
-    <div class="book-card">
-      <a class="cover" href="books/where-do-you-keep-a-night.html"><img src="books/covers/where-do-you-keep-a-night.jpg" alt="Cover of Where Do You Keep a Night" width="579" height="900" loading="lazy"></a>
-      <div>
-        <h3><a href="books/where-do-you-keep-a-night.html">Where do you keep a night?</a></h3>
-        <p class="meta">Written October–November 2026 · a short story</p>
-        <p><i>Somewhere between the dancers and the dark, her hand left her pocket without asking her.</i> The last night of Dasara in Mysuru, ten thousand phones in the air, and a woman who has already decided what she thinks of all of them.</p>
-        <p class="meta"><a href="books/where-do-you-keep-a-night.html">Read it here →</a></p>
-      </div>
-    </div>
-  </div>
-
-  <h2 class="sec" id="photography">Photography</h2>
-  <p class="prose-w">Travelling—for a conference, an internship, a trek, or simply curiosity—is usually what puts a phone in my hand. Good light, quiet corners, and odd angles I couldn’t leave behind. A handful here; tap any frame to see it large, or open the full gallery.</p>
-  <div class="gallery" id="gallery" data-limit="9" data-more="photos.html" aria-label="Selected photographs"></div>
-
-  <h2 class="sec" id="trails">Trails</h2>
-  <p class="prose-w">I’m happiest somewhere with no network and a long way up. A stamp for every trail so far.</p>
-  <div class="passport">
-    <div class="pp-head" aria-hidden="true"><span>Trails walked</span><span>7 stamps</span></div>
-    <div class="pp-feature" id="hampta">
-      <div class="tstamp big" data-seed="hampta" data-name="Hampta Pass" data-state="Himachal Pradesh" data-ink="0" aria-hidden="true"></div>
-      <div>
-        <h3>Hampta Pass</h3>
-        <p class="where">Kullu valley to Lahaul · Himachal Pradesh</p>
-        <p>The biggest of the bunch, and my first Himalayan multi-day trek: over the pass from Kullu’s green valleys into Lahaul’s cold desert.</p>
-      </div>
-    </div>
-    <ul class="pp-stamps" aria-label="More trails">
-      <li class="tstamp" id="koksar" data-seed="koksar" data-state="Himachal Pradesh"><span class="t-name">Koksar</span><span class="t-where">Lahaul</span></li>
-      <li class="tstamp" id="jogini" data-seed="jogini" data-state="Himachal Pradesh"><span class="t-name">Jogini Falls</span><span class="t-where">Vashisht, Manali</span></li>
-      <li class="tstamp" id="kudremukh" data-seed="kudremukh" data-state="Karnataka"><span class="t-name">Kudremukh</span><span class="t-where">Chikkamagaluru</span></li>
-      <li class="tstamp" id="tadiandamol" data-seed="tadiandamol" data-state="Karnataka"><span class="t-name">Tadiandamol</span><span class="t-where">Kodagu</span></li>
-      <li class="tstamp" id="banasura" data-seed="banasura" data-state="Kerala"><span class="t-name">Banasura</span><span class="t-where">Wayanad</span></li>
-      <li class="tstamp" id="araku" data-seed="araku" data-state="Andhra Pradesh"><span class="t-name">The Araku hills</span><span class="t-where">Eastern Ghats</span></li>
+    <ul class="desk-index" aria-label="Artifacts on this page">
+      <li><a href="#fiction"><span class="di-n">01</span><span class="di-t">Fiction</span><span class="di-m">2 books</span></a></li>
+      <li><a href="#photography"><span class="di-n">02</span><span class="di-t">Contact sheet</span><span class="di-m"><span data-photo-total>39</span> frames</span></a></li>
+      <li><a href="#trails"><span class="di-n">03</span><span class="di-t">Trail passport</span><span class="di-m">7 stamps</span></a></li>
+      <li><a href="#elsewheres"><span class="di-n">04</span><span class="di-t">Postcards</span><span class="di-m">Little elsewheres</span></a></li>
+      <li><a href="#music"><span class="di-n">05</span><span class="di-t">Music</span><span class="di-m">Always on</span></a></li>
+      <li><a href="#curiosities"><span class="di-n">06</span><span class="di-t">Curiosities</span><span class="di-m">Open drawer</span></a></li>
     </ul>
-  </div>
+  </header>
 
-  <h2 class="sec" id="elsewheres">Little elsewheres</h2>
-  <div class="grid g-5-7">
-    <p>Moving between places and cultures keeps handing me small, true moments—cute, quiet stories that felt too warm or too beautiful to keep to myself, noted down to share. Open one.</p>
-    <div class="postcards">
-      <details class="postcard" id="manikaran">
-        <summary><span class="stamp"><canvas class="stamp-art" data-seed="manikaran" aria-hidden="true"></canvas></span><span><span class="pc-title">Tea against a wall in Manikaran</span><span class="pc-meta">Manikaran, Himachal Pradesh</span></span><span class="pc-toggle" aria-hidden="true"></span></summary>
-        <div class="pc-body"><p class="soon">Squatting against a wall with a cup of tea at the gurudwara near the hot springs—still writing this one down.</p></div>
-      </details>
-      <details class="postcard" id="jogini-dog">
-        <summary><span class="stamp"><canvas class="stamp-art" data-seed="jogini-dog" aria-hidden="true"></canvas></span><span><span class="pc-title">The dog on the way to Jogini Falls</span><span class="pc-meta">Vashisht, Manali · Himachal Pradesh</span></span><span class="pc-toggle" aria-hidden="true"></span></summary>
-        <div class="pc-body"><p class="soon">Still writing this one down.</p></div>
-      </details>
-    </div>
-  </div>
-
-  <h2 class="sec" id="music">Music</h2>
-  <p class="prose-w">I sing all the time, whether or not anyone has asked.</p>
-
-  <h2 class="sec" id="curiosities">Cabinet of curiosities</h2>
-  <div class="grid g-5-7">
-    <p>A drawer for whatever fits none of the others: rabbit holes, small experiments, odd things I’ve made or found and couldn’t leave alone.</p>
-    <ul class="cabinet">
-      <li class="curio" id="automata">
-        <p class="kind">Toy</p>
+  <!-- Artifact I: The Night-Stand Bookshelf -->
+  <section class="sq-band sq-shelf" id="fiction" aria-labelledby="h-fiction">
+    <p class="art-k"><span>01 · Fiction</span><span>Free to read here, page by page</span></p>
+    <h2 id="h-fiction">Books from the other reading</h2>
+    <p class="sq-intro">I read a lot of philosophy, theology, anthropology and epistemology, mostly to understand how people in other times and places have made sense of things: what they held to be true, or sacred, or worth keeping. Some of that reading refuses to stay as notes and wants to become a story. I don’t decide in advance what shape it takes, or whose story it turns out to be.</p>
+    <div class="shelf-grid">
+      <article class="shelf-book">
+        <a class="book-plate" href="books/atlas-of-elsewhere.html"><img src="books/covers/atlas-of-elsewhere.jpg" alt="Cover of Atlas of Elsewhere" width="900" height="900" loading="lazy"></a>
         <div>
-          <h3>The automata on this site</h3>
-          <p>Every page opens on a live cellular automaton: Gray–Scott reaction–diffusion, a cyclic automaton, rule 110, Langton’s ants or Conway’s Life, each a handful of local rules. Move across the band at the top of a page to disturb it, or switch patterns with the buttons. Even the trail stamps above are grown from a one-line rule. <a href="thoughts/simple-rules.html">Why they’re here.</a></p>
+          <h3><a href="books/atlas-of-elsewhere.html">Atlas of Elsewhere</a></h3>
+          <p class="meta">Written 2025–26, final year at IIT Madras · illustrated stories</p>
+          <p class="epigraph">“Perhaps there was never an elsewhere. Only another way of arriving at ourselves.”</p>
+          <p>Four stories told to a traveller by strangers, from Sápmi to Tokyo, Montmartre and the Bono, and then her own notebook from Banaras.</p>
+          <a class="read-go" href="books/atlas-of-elsewhere.html">Open the book →</a>
         </div>
-      </li>
-    </ul>
+      </article>
+      <article class="shelf-book">
+        <a class="book-plate" href="books/where-do-you-keep-a-night.html"><img src="books/covers/where-do-you-keep-a-night.jpg" alt="Cover of Where Do You Keep a Night" width="579" height="900" loading="lazy"></a>
+        <div>
+          <h3><a href="books/where-do-you-keep-a-night.html">Where do you keep a night?</a></h3>
+          <p class="meta">Written October–November 2026 · a short story</p>
+          <p class="epigraph">“Somewhere between the dancers and the dark, her hand left her pocket without asking her.”</p>
+          <p>The last night of Dasara in Mysuru, ten thousand phones in the air, and a woman who has already decided what she thinks of all of them.</p>
+          <a class="read-go" href="books/where-do-you-keep-a-night.html">Open the book →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Artifact II: The Darkroom Light-Table -->
+  <section class="sq-band sq-lighttable" id="photography" aria-labelledby="h-photo">
+    <div class="sprockets" aria-hidden="true"></div>
+    <div class="lt-inner">
+      <p class="art-k"><span>02 · Contact sheet · Mobile</span><span>Frames 01–09 / <span data-photo-total>39</span></span></p>
+      <h2 id="h-photo">On the light-table</h2>
+      <p class="sq-intro">Travelling—for a conference, an internship, a trek, or simply curiosity—is usually what puts a phone in my hand. Good light, quiet corners, and odd angles I couldn’t leave behind. Tap any frame to see it large.</p>
+      <div class="gallery" id="gallery" data-limit="9" data-more="photos.html" data-contact="1" aria-label="Selected photographs"></div>
+      <div class="lt-foot">
+        <span class="lt-swipe">← Swipe across frames →</span>
+        <span data-more-slot></span>
+      </div>
+    </div>
+    <div class="sprockets bot" aria-hidden="true"></div>
+  </section>
+
+  <!-- Artifact III: The Open Trail Passport -->
+  <section class="sq-band sq-passport" id="trails" aria-label="Trails">
+    <div class="pp-spread">
+      <div class="pp-page pp-left">
+        <div class="pp-head" aria-hidden="true"><span>03 · Trail passport</span><span>Page 01</span></div>
+        <div class="pp-left-body" id="hampta">
+          <div class="tstamp big" data-seed="hampta" data-name="Hampta Pass" data-state="Himachal Pradesh" data-ink="0" aria-hidden="true"></div>
+          <h3>Hampta Pass</h3>
+          <p class="where">Kullu valley to Lahaul · Himachal Pradesh</p>
+          <p>The biggest of the bunch, and my first Himalayan multi-day trek: over the pass from Kullu’s green valleys into Lahaul’s cold desert.</p>
+        </div>
+        <p class="pp-note">I’m happiest somewhere with no network and a long way up. Every stamp’s emblem is grown from its name.</p>
+      </div>
+      <div class="pp-page pp-right">
+        <div class="pp-head" aria-hidden="true"><span>Visas &amp; stamps</span><span>7 trails walked</span></div>
+        <ul class="pp-stamps" aria-label="More trails">
+          <li class="tstamp" id="koksar" data-seed="koksar" data-state="Himachal Pradesh"><span class="t-name">Koksar</span><span class="t-where">Lahaul</span></li>
+          <li class="tstamp" id="jogini" data-seed="jogini" data-state="Himachal Pradesh"><span class="t-name">Jogini Falls</span><span class="t-where">Vashisht, Manali</span></li>
+          <li class="tstamp" id="kudremukh" data-seed="kudremukh" data-state="Karnataka"><span class="t-name">Kudremukh</span><span class="t-where">Chikkamagaluru</span></li>
+          <li class="tstamp" id="tadiandamol" data-seed="tadiandamol" data-state="Karnataka"><span class="t-name">Tadiandamol</span><span class="t-where">Kodagu</span></li>
+          <li class="tstamp" id="banasura" data-seed="banasura" data-state="Kerala"><span class="t-name">Banasura</span><span class="t-where">Wayanad</span></li>
+          <li class="tstamp" id="araku" data-seed="araku" data-state="Andhra Pradesh"><span class="t-name">The Araku hills</span><span class="t-where">Eastern Ghats</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Artifacts IV, V, VI: Asymmetric Desk Bottom -->
+  <div class="sq-spread">
+    <section id="elsewheres" aria-labelledby="h-else">
+      <p class="art-k" style="color:var(--accent)"><span>04 · Little elsewheres</span><span>Postcards from the road</span></p>
+      <h2 id="h-else" class="sq-subhead">Small moments worth keeping</h2>
+      <p class="sq-subintro">Moving between places and cultures keeps handing me small, true moments—cute, quiet stories that felt too warm or too beautiful to keep to myself, noted down to share.</p>
+
+      <details class="aircard" id="manikaran">
+        <summary>
+          <div>
+            <span class="air-k">Postcard · 01</span>
+            <span class="air-title">Tea against a wall in Manikaran</span>
+            <span class="air-meta">Manikaran, Himachal Pradesh</span>
+            <span class="air-act" aria-hidden="true"></span>
+          </div>
+          <span class="air-post" aria-hidden="true">
+            <span class="postmark">Himachal<br>Post</span>
+            <span class="stamp"><canvas class="stamp-art" data-seed="manikaran"></canvas></span>
+          </span>
+        </summary>
+        <div class="air-body"><p class="soon">Squatting against a wall with a cup of tea at the gurudwara near the hot springs—still writing this one down.</p></div>
+      </details>
+
+      <details class="aircard" id="jogini-dog">
+        <summary>
+          <div>
+            <span class="air-k">Postcard · 02</span>
+            <span class="air-title">The dog on the way to Jogini Falls</span>
+            <span class="air-meta">Vashisht, Manali · Himachal Pradesh</span>
+            <span class="air-act" aria-hidden="true"></span>
+          </div>
+          <span class="air-post" aria-hidden="true">
+            <span class="postmark">Manali<br>Trail</span>
+            <span class="stamp"><canvas class="stamp-art" data-seed="jogini-dog"></canvas></span>
+          </span>
+        </summary>
+        <div class="air-body"><p class="soon">Still writing this one down.</p></div>
+      </details>
+
+      <p class="air-more">More postcards as the road hands them over.</p>
+    </section>
+
+    <div>
+      <section class="vinyl-card" id="music" aria-labelledby="h-music" tabindex="0">
+        <svg class="vinyl-disc" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="48" fill="#121312" stroke="rgba(255,255,255,.14)" stroke-width="1"/>
+          <circle cx="50" cy="50" r="41" fill="none" stroke="rgba(255,255,255,.07)" stroke-width=".7"/>
+          <circle cx="50" cy="50" r="34" fill="none" stroke="rgba(255,255,255,.09)" stroke-width=".7"/>
+          <circle cx="50" cy="50" r="27" fill="none" stroke="rgba(255,255,255,.07)" stroke-width=".7"/>
+          <path d="M50 8 A42 42 0 0 1 88 32" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="50" cy="50" r="17" fill="#8c2f39"/>
+          <circle cx="50" cy="50" r="13.5" fill="none" stroke="rgba(251,249,244,.3)" stroke-width=".6" stroke-dasharray="2 2"/>
+          <circle cx="50" cy="50" r="3" fill="#20221f"/>
+        </svg>
+        <div>
+          <p class="art-k" id="h-music"><span>05 · Music</span></p>
+          <p>I sing all the time, whether or not anyone has asked.</p>
+        </div>
+      </section>
+
+      <section class="drawer-card" id="curiosities" aria-labelledby="h-curio">
+        <p class="art-k"><span>06 · Cabinet of curiosities</span><span>Drawer 01</span></p>
+        <h2 id="h-curio">Whatever fits nowhere else</h2>
+        <p class="sq-subintro">Rabbit holes, small experiments, and odd things I’ve made or found and couldn’t leave alone.</p>
+        <ul class="cabinet">
+          <li class="curio" id="automata">
+            <p class="kind">Toy</p>
+            <div>
+              <h3>The automata on this site</h3>
+              <p>Every page opens on a live cellular automaton—Gray–Scott, cyclic spirals, rule 110, Langton’s ants or Conway’s Life—each a handful of local rules. Move across the top band to disturb it, or switch patterns. Even the trail stamps above are grown from a one-line rule. <a href="thoughts/simple-rules.html">Why they’re here.</a></p>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
   </div>
 </main>
 

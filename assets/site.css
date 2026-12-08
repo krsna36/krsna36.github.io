@@ -433,6 +433,150 @@ dialog.lightbox p{color:#d9d6cf;font:.7rem var(--mono);letter-spacing:.05em;marg
 .lb-step.prev{left:1rem}.lb-step.next{right:1rem}
 @media (max-width:40rem){.lb-step{display:none}}
 
+/* ---------- side-quests: The Traveller's Desk (distinct tactile layout) ---------- */
+.sq-desk main{padding-top:.4rem}
+.sq-hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2rem 3rem;align-items:end;margin:1.8rem 0 2.6rem}
+.sq-eyebrow{font:500 .62rem/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 .55rem}
+.sq-hero h1{margin:0 0 .75rem}
+.sq-hero .lead{margin:0}
+.desk-index{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.desk-index a{display:flex;flex-direction:column;gap:.16rem;padding:.68rem .8rem;border:1px solid var(--rule);border-radius:4px;
+  background:var(--paper-2);text-decoration:none;transition:transform .2s ease,border-color .2s ease}
+.desk-index a:hover{transform:translateY(-2px);border-color:var(--accent);color:inherit}
+.desk-index .di-n{font:500 .56rem/1 var(--mono);letter-spacing:.14em;color:var(--accent)}
+.desk-index .di-t{font:500 1.02rem/1.25 var(--serif);color:var(--ink)}
+.desk-index .di-m{font:.58rem/1.3 var(--mono);color:var(--dim);letter-spacing:.04em}
+@media (max-width:62rem){.sq-hero{grid-template-columns:minmax(0,1fr);gap:1.5rem;margin:1.2rem 0 2rem}}
+
+.sq-band{margin:0 0 2.6rem;scroll-margin-top:1.2rem}
+.art-k{font:500 .6rem/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;margin:0 0 .45rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+
+/* Artifact I: espresso-cloth bookshelf */
+.sq-shelf{background:radial-gradient(115% 85% at 88% 0%,#2b241d 0%,#191714 66%);color:#efeae0;border-radius:10px;
+  padding:clamp(1.35rem,3.4vw,2.5rem);border:1px solid rgba(255,255,255,.08);box-shadow:0 24px 48px -30px rgba(15,11,6,.6)}
+.sq-shelf .art-k{color:#cca96e}
+.sq-shelf h2{font:400 clamp(1.65rem,1.25rem + 1.3vw,2.25rem)/1.12 var(--serif);margin:0 0 .65rem;color:#fbf7ef}
+.sq-shelf .sq-intro{max-width:44rem;color:#cbc4b7;font-size:1.05rem;line-height:1.58;margin:0}
+.shelf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 2.6rem;margin-top:1.75rem;padding-top:1.65rem;border-top:1px solid rgba(255,255,255,.1)}
+.shelf-book{display:grid;grid-template-columns:9.2rem minmax(0,1fr);gap:1.35rem;align-items:start}
+.book-plate{position:relative;display:block;border-radius:2px 5px 5px 2px;overflow:hidden;background:#26231f;
+  box-shadow:0 18px 34px -12px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.12);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease}
+.book-plate::after{content:"";position:absolute;inset:0 auto 0 0;width:10px;
+  background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(0,0,0,.22) 45%,transparent);pointer-events:none}
+.book-plate:hover{transform:translateY(-4px) rotate(-.8deg);box-shadow:0 24px 40px -12px rgba(0,0,0,.9),0 0 0 1px rgba(204,169,110,.4)}
+.book-plate img{display:block;width:100%;height:auto}
+.shelf-book h3{font:400 1.42rem/1.2 var(--serif);margin:0 0 .25rem;color:#faf6ee}
+.shelf-book h3 a{text-decoration:none}
+.shelf-book h3 a:hover{color:#e2c086}
+.shelf-book .meta{color:#a89f90;margin:0 0 .65rem}
+.shelf-book p{font-size:.99rem;line-height:1.55;color:#d6cfc2;margin:0 0 .65rem}
+.shelf-book .epigraph{font-style:italic;color:#f1eadc}
+.shelf-book .read-go{display:inline-block;font:500 .64rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#e2c086;
+  text-decoration:none;border-bottom:1px solid rgba(226,192,134,.45);padding-bottom:.2rem}
+.shelf-book .read-go:hover{color:#fff;border-color:#fff}
+@media (max-width:62rem){.shelf-grid{grid-template-columns:minmax(0,1fr);gap:1.8rem}}
+@media (max-width:34rem){.shelf-book{grid-template-columns:6.2rem minmax(0,1fr);gap:1rem}.shelf-book h3{font-size:1.25rem}}
+
+/* Artifact II: darkroom 35mm contact sheet / light-table */
+.sq-lighttable{position:relative;background:#141518;color:#e7e4dc;border-radius:10px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.08);box-shadow:0 24px 48px -30px rgba(10,12,16,.65)}
+.sprockets{height:15px;background:#0e0f12;
+  background-image:repeating-linear-gradient(90deg,transparent 0 14px,rgba(255,255,255,.11) 14px 24px,transparent 24px 38px);
+  background-size:38px 7px;background-position:0 center;background-repeat:repeat-x;
+  border-bottom:1px solid rgba(255,255,255,.05)}
+.sprockets.bot{border-bottom:0;border-top:1px solid rgba(255,255,255,.05)}
+.lt-inner{padding:clamp(1.25rem,3vw,2.2rem)}
+.sq-lighttable .art-k{color:#d9a959}
+.sq-lighttable h2{font:400 clamp(1.65rem,1.25rem + 1.3vw,2.2rem)/1.12 var(--serif);margin:0 0 .55rem;color:#f6f3eb}
+.sq-lighttable .sq-intro{max-width:44rem;color:#b7b4ac;font-size:1.02rem;line-height:1.55;margin:0 0 1.45rem}
+.sq-lighttable .gallery a{background:#0b0c0e;border:1px solid rgba(255,255,255,.09);border-radius:2px}
+.sq-lighttable .gallery img{filter:brightness(.96);transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .35s ease}
+.sq-lighttable .gallery a:hover img{filter:brightness(1.04)}
+.frame-no{display:block;font:500 .56rem/1.4 var(--mono);letter-spacing:.14em;color:#d9a959;opacity:.8;margin-top:.32rem}
+.lt-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem;margin-top:1.15rem;padding-top:1rem;
+  border-top:1px solid rgba(255,255,255,.09)}
+.lt-swipe{display:none;font:.58rem/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8f8d87}
+.sq-lighttable .more-photos{margin:0;color:#f1ece0;border-color:rgba(217,169,89,.5);padding:.58rem .85rem}
+.sq-lighttable .more-photos:hover{color:#141518;background:#d9a959;border-color:#d9a959}
+@media (max-width:47.99rem){.lt-swipe{display:inline}}
+
+/* Artifact III: two-page open trail passport */
+.sq-passport{position:relative;border:1px solid var(--rule);border-radius:14px;overflow:hidden;
+  background:repeating-linear-gradient(135deg,transparent 0 13px,color-mix(in srgb,var(--rule) 30%,transparent) 13px 14px),var(--paper-2);
+  box-shadow:0 16px 36px -28px rgba(28,22,12,.45)}
+.pp-spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);position:relative}
+.pp-spread::after{content:"";position:absolute;top:0;bottom:0;left:43.1%;width:26px;transform:translateX(-50%);pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(25,20,10,.07) 44%,rgba(25,20,10,.15) 50%,rgba(25,20,10,.06) 56%,transparent)}
+.pp-page{padding:clamp(1.2rem,2.8vw,2rem)}
+.pp-left{display:flex;flex-direction:column;justify-content:space-between;border-right:1px dashed color-mix(in srgb,var(--rule) 85%,transparent)}
+.pp-left-body{display:flex;flex-direction:column;align-items:center;text-align:center;margin:auto 0;padding:.4rem 0}
+.pp-left-body .tstamp.big{width:min(100%,14.2rem);margin-bottom:1.1rem}
+.pp-left-body h3{font:400 1.7rem/1.15 var(--serif);margin:0}
+.pp-left-body .where{font:.66rem/1.5 var(--mono);color:var(--dim);letter-spacing:.04em;margin:.25rem 0 .65rem}
+.pp-left-body p{font-size:1rem;line-height:1.56;color:var(--ink-2);max-width:24rem;margin:0}
+.pp-note{font:italic 400 .94rem/1.45 var(--serif);color:var(--dim);margin:1.1rem 0 0;padding-top:.8rem;border-top:1px dashed var(--rule);text-align:center}
+.sq-passport .pp-stamps{margin:0;padding:0;border:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem .8rem;justify-items:center;align-items:center}
+.sq-passport .pp-stamps .tstamp{width:min(100%,9.2rem)}
+@media (max-width:54rem){
+  .pp-spread{grid-template-columns:minmax(0,1fr)}
+  .pp-spread::after{display:none}
+  .pp-left{border-right:0;border-bottom:1px dashed var(--rule)}
+  .pp-left-body .tstamp.big{width:11.5rem}
+  .sq-passport .pp-stamps{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem .6rem}
+}
+
+/* Artifacts IV, V, VI: asymmetric desk bottom */
+.sq-spread{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2rem 2.4rem;align-items:start}
+@media (max-width:62rem){.sq-spread{grid-template-columns:minmax(0,1fr)}}
+.sq-subhead{font:400 1.65rem/1.15 var(--serif);margin:0 0 .5rem}
+.sq-subintro{font-size:1rem;line-height:1.56;color:var(--ink-2);margin:0 0 1.25rem;max-width:34rem}
+
+/* Artifact IV: vintage airmail postcards */
+.aircard{position:relative;border:1px solid var(--rule);border-radius:5px;background:var(--paper-2);margin-bottom:1rem;overflow:hidden;
+  box-shadow:0 12px 26px -22px rgba(28,22,12,.38);transition:border-color .2s ease}
+.aircard::before{content:"";display:block;height:4px;
+  background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--accent) 62%,transparent) 0 8px,transparent 8px 14px,
+    color-mix(in srgb,var(--accent-2) 55%,transparent) 14px 22px,transparent 22px 28px)}
+.aircard:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--rule))}
+.aircard>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:center;padding:1rem 1.2rem}
+.aircard>summary::-webkit-details-marker{display:none}
+.air-k{display:block;font:500 .54rem/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:.25rem}
+.air-title{display:block;font:500 1.22rem/1.25 var(--serif);color:var(--ink)}
+.aircard>summary:hover .air-title{color:var(--accent)}
+.air-meta{display:block;font:.64rem/1.5 var(--mono);color:var(--dim);margin-top:.15rem}
+.air-act{display:inline-block;margin-top:.5rem;font:.58rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.air-act::after{content:"open card +"}
+.aircard[open] .air-act::after{content:"close card −"}
+.air-post{display:flex;align-items:center;gap:.55rem}
+.postmark{width:2.7rem;height:2.7rem;border-radius:50%;border:1px dashed color-mix(in srgb,var(--ink) 28%,transparent);
+  display:flex;align-items:center;justify-content:center;text-align:center;font:500 .44rem/1.2 var(--mono);
+  letter-spacing:.08em;text-transform:uppercase;color:var(--faint);transform:rotate(-12deg)}
+.air-body{padding:.95rem 1.2rem 1.2rem;border-top:1px dashed var(--rule);background:var(--paper);font-size:1.02rem;line-height:1.58}
+.air-body .soon{font-style:italic;color:var(--dim);margin:0}
+.air-more{font:italic 400 .94rem/1.45 var(--serif);color:var(--dim);margin:.4rem 0 0}
+@media (max-width:30rem){.postmark{display:none}}
+
+/* Artifact V: vinyl sleeve music card */
+.vinyl-card{background:#20221f;color:#f1ece0;border-radius:8px;padding:1.35rem 1.45rem;margin-bottom:1.6rem;
+  border:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:5rem minmax(0,1fr);gap:1.2rem;align-items:center;
+  box-shadow:0 18px 34px -24px rgba(10,12,10,.6)}
+.vinyl-disc{width:5rem;height:5rem;display:block;animation:sqSpin 14s linear infinite;animation-play-state:paused}
+.vinyl-card:hover .vinyl-disc,.vinyl-card:focus-within .vinyl-disc{animation-play-state:running}
+@keyframes sqSpin{to{transform:rotate(360deg)}}
+.vinyl-card .art-k{color:#c9a972;margin-bottom:.35rem}
+.vinyl-card p{margin:0;font:italic 400 1.15rem/1.45 var(--serif);color:#f3eee3}
+@media (max-width:30rem){.vinyl-card{grid-template-columns:4rem minmax(0,1fr);gap:1rem}.vinyl-disc{width:4rem;height:4rem}}
+
+/* Artifact VI: museum specimen drawer (cabinet of curiosities) */
+.drawer-card{background:var(--paper-2);border:1px solid var(--rule);border-top:2px solid var(--ink);border-radius:0 0 5px 5px;padding:1.25rem 1.35rem}
+.drawer-card .art-k{color:var(--dim);padding-bottom:.6rem;margin-bottom:.8rem;border-bottom:1px solid var(--rule)}
+.drawer-card .art-k span:last-child{color:var(--accent-2)}
+.drawer-card h2{font:400 1.38rem/1.2 var(--serif);margin:0 0 .45rem}
+.drawer-card .sq-subintro{font-size:.96rem;margin-bottom:1rem}
+.drawer-card .curio{grid-template-columns:4.2rem minmax(0,1fr);gap:.15rem .85rem;padding:.75rem 0}
+.drawer-card .curio:last-child{border-bottom:0;padding-bottom:0}
+
 /* ---------- footer ---------- */
 .colophon{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem;margin-top:4.5rem;padding:1.1rem 0 .6rem;
   border-top:1px solid var(--rule);font:.66rem/1.65 var(--mono);letter-spacing:.03em;color:var(--dim)}

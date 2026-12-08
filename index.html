@@ -54,33 +54,36 @@
 
   <h2 class="sec">How I think &amp; work</h2>
   <div class="grid g-7-5">
-    <ul class="facets">
-      <li>
-        <h3>Two lenses</h3>
-        <p>I chase problems for two reasons: <i>curiosity</i>—taking something apart just to see how it works, which builds the instincts you end up needing years later—and <i>impact</i>, asking what actually serves people and the natural world. Most of what I care about starts in curiosity and grows into impact, or sits in both from the start. (<a href="thoughts/two-lenses.html">More on that.</a>)</p>
-      </li>
-      <li>
-        <h3>Simple rules, emergent worlds</h3>
-        <p>I’ve long admired Stephen Wolfram’s perspective on cellular automata and emergent systems: simple entities following simple local rules, interacting until astonishing complexity appears—coupled oscillators making a quadruped walk, a swarm foraging like bees, markets, minds, and perhaps one day the rulebook underneath physics itself (if the intelligent systems we’re building figure it out by 2035). That philosophy sat quietly in the back of my head while world-building for my master’s thesis, <a href="research.html#order">ORDER</a>—designing a fictitious world with its own physics, ontologies and governing laws to test whether an embodied agent truly learns a world rather than memorising patterns—and it’s why every page here opens on a live automaton. (<a href="thoughts/simple-rules.html">More on that.</a>)</p>
-      </li>
-      <li>
-        <h3>No walls between fields</h3>
-        <p>Mechanical engineering, control theory, machine learning, and my reading in philosophy, theology and epistemology all feed the same notebooks. Hardware taught me that reality rarely behaves like a clean equation; philosophy sharpens how I frame a question before writing a line of code. Most of my best hunches have come from carrying an idea across a border it wasn’t meant to cross.</p>
-      </li>
-    </ul>
+    <div>
+      <ul class="facets" data-mobile-deck>
+        <li data-tab="01 Lenses">
+          <h3>Two lenses</h3>
+          <p>I chase problems for two reasons: <i>curiosity</i>—taking something apart just to see how it works, which builds the instincts you end up needing years later—and <i>impact</i>, asking what actually serves people and the natural world. Most of what I care about starts in curiosity and grows into impact, or sits in both from the start. (<a href="thoughts/two-lenses.html">More on that.</a>)</p>
+        </li>
+        <li data-tab="02 Emergence">
+          <h3>Simple rules, emergent worlds</h3>
+          <p>I’ve long admired Stephen Wolfram’s perspective on cellular automata and emergent systems: simple entities following simple local rules, interacting until astonishing complexity appears—coupled oscillators making a quadruped walk, a swarm foraging like bees, markets, minds, and perhaps one day the rulebook underneath physics itself (if the intelligent systems we’re building figure it out by 2035). That philosophy sat quietly in the back of my head while world-building for my master’s thesis, <a href="research.html#order">ORDER</a>—designing a fictitious world with its own physics, ontologies and governing laws to test whether an embodied agent truly learns a world rather than memorising patterns—and it’s why every page here opens on a live automaton. (<a href="thoughts/simple-rules.html">More on that.</a>)</p>
+          <div class="rule-dial" data-rule-dial></div>
+        </li>
+        <li data-tab="03 Borders">
+          <h3>No walls between fields</h3>
+          <p>Mechanical engineering, control theory, machine learning, and my reading in philosophy, theology and epistemology all feed the same notebooks. Hardware taught me that reality rarely behaves like a clean equation; philosophy sharpens how I frame a question before writing a line of code. Most of my best hunches have come from carrying an idea across a border it wasn’t meant to cross.</p>
+        </li>
+      </ul>
+    </div>
 
     <aside class="desk" aria-label="On my desk">
       <div class="desk-head"><span>On my desk</span><span class="tag">curiosity → impact</span></div>
-      <ul class="desk-list">
-        <li>
+      <ul class="desk-list" data-mobile-deck>
+        <li data-tab="Active">
           <div class="desk-row"><span class="desk-title">Continual learning in agents</span><span class="desk-state">active</span></div>
           <p class="desk-note">How agents keep learning across unseen tasks and niche, domain-specific worlds—whether through better memory and knowledge representations (such as LLM-wikis) or evolving harnesses and skills (following lines of work like GEPA, SkillOpt and WikiSkill) that hold up in production.</p>
         </li>
-        <li>
+        <li data-tab="Reading">
           <div class="desk-row"><span class="desk-title">Open-weight safety</span><span class="desk-state">reading</span></div>
           <p class="desk-note">Capable open models belong in more hands, which makes durable safeguards—ones that don’t peel off with a quick fine-tune—an urgent research problem, not an afterthought.</p>
         </li>
-        <li>
+        <li data-tab="Ideating">
           <div class="desk-row"><span class="desk-title">Frugal physical AI for India</span><span class="desk-state">ideating</span></div>
           <p class="desk-note">Still in deep ideation—music on, staring at my desk—starting from Prof. B. Ravindran’s bottom-up principle of building around Indian problems first, and thinking about how small models, world models, decision models and solid engineering could help build a productive, happier country that doesn’t fall behind.</p>
         </li>
@@ -92,7 +95,7 @@
   <div class="grid g-2">
     <section>
       <h2 class="sec">News</h2>
-      <ul class="news">
+      <ul class="news" data-fold="4">
         <li><time>Soon</time><span><a href="research.html#wikibench">WikiBench</a>, a benchmark for the knowledge bases that LLM agents compile for themselves. Preprint on its way.</span></li>
         <li><time>Sep 2026</time><span><a href="https://arxiv.org/abs/2609.22285">ORDER</a> is on arXiv: a fictitious-world benchmark for domain-adaptive embodied AI.</span></li>
         <li><time>Sep 2026</time><span><a href="https://arxiv.org/abs/2609.02685">DKL</a> is on arXiv, from my IBM internship.</span></li>

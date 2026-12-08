@@ -648,6 +648,90 @@
     });
   }
 
+  /* ---------- interactive Wolfram rule dial (tiny live damage-spreading specimen) ----------
+     <div class="rule-dial" data-rule-dial></div>
+     Tap or drag across the lattice to flip a single bit and watch its causal light-cone spread. */
+  var dials = [];
+  function initRuleDials() {
+    var RULES = [
+      { r: 110, label: 'Rule 110', mode: 'rand' },
+      { r: 30,  label: 'Rule 30',  mode: 'pulse' },
+      { r: 90,  label: 'Rule 90',  mode: 'pulse' },
+      { r: 73,  label: 'Rule 73',  mode: 'rand' }
+    ];
+    Array.prototype.forEach.call(document.querySelectorAll('[data-rule-dial]'), function (box) {
+      if (box.querySelector('canvas')) return;
+      box.innerHTML = '<canvas class="rd-cv" role="img" aria-label="Interactive elementary cellular automaton: tap to flip a bit"></canvas>' +
+        '<div class="rd-bar"><span class="rd-rules" role="group" aria-label="Cellular automaton rule">' +
+        RULES.map(function (o, i) { return '<button type="button" data-r="' + o.r + '" data-m="' + o.mode + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '">' + o.label + '</button>'; }).join('') +
+        '</span><span class="rd-hint">tap to flip a bit</span></div>';
+      var cv = box.querySelector('canvas'), ctx = cv.getContext('2d'), btns = box.querySelectorAll('button');
+      var rule = 110, mode = 'rand', W = 0, T = 22, base, pert, flipX = -1, flipT = 0;
+
+      function evolve(buf, fromT) {
+        for (var t = fromT + 1; t < T; t++) {
+          var o = t * W, q = o - W;
+          for (var x = 0; x < W; x++) {
+            var l = buf[q + (x ? x - 1 : W - 1)], c = buf[q + x], rr = buf[q + (x < W - 1 ? x + 1 : 0)];
+            buf[o + x] = (rule >> ((l << 2) | (c << 1) | rr)) & 1;
+          }
+        }
+      }
+      function seed() {
+        var r = rng(hash('dial-' + rule + '-' + W));
+        base = new Uint8Array(W * T); pert = new Uint8Array(W * T);
+        if (mode === 'pulse') { base[W >> 1] = 1; }
+        else { for (var x = 0; x < W; x++) base[x] = r() < 0.48 ? 1 : 0; }
+        evolve(base, 0);
+        pert.set(base);
+        if (flipX >= 0 && flipX < W) {
+          pert[flipT * W + flipX] ^= 1;
+          evolve(pert, flipT);
+        }
+      }
+      function draw() {
+        if (!W) return;
+        var img = ctx.createImageData(W, T), d = img.data;
+        var bg = lerp3(C.paper, C.rule, 0.22);
+        var alive = lerp3(C.ink, C.accent2, 0.35);
+        for (var i = 0, j = 0; i < W * T; i++, j += 4) {
+          var diff = base[i] ^ pert[i];
+          var col = diff ? (pert[i] ? C.accent : lerp3(bg, C.accent, 0.38)) : (base[i] ? alive : bg);
+          d[j] = col[0]; d[j + 1] = col[1]; d[j + 2] = col[2]; d[j + 3] = 255;
+        }
+        ctx.putImageData(img, 0, 0);
+      }
+      function size() {
+        var w = box.clientWidth;
+        if (w < 40) return;
+        var nw = Math.max(54, Math.min(180, Math.round(w / 4)));
+        if (nw !== W) { W = nw; cv.width = W; cv.height = T; flipX = (W * 0.62) | 0; flipT = 1; seed(); }
+        draw();
+      }
+      function hit(e) {
+        if (!W) return;
+        var r = cv.getBoundingClientRect();
+        flipX = Math.max(0, Math.min(W - 1, ((e.clientX - r.left) / r.width * W) | 0));
+        flipT = Math.max(0, Math.min(T - 2, ((e.clientY - r.top) / r.height * T) | 0));
+        pert.set(base); pert[flipT * W + flipX] ^= 1; evolve(pert, flipT); draw();
+      }
+      cv.addEventListener('pointerdown', hit);
+      cv.addEventListener('pointermove', function (e) { if (e.buttons || e.pointerType === 'mouse') hit(e); });
+      Array.prototype.forEach.call(btns, function (b) {
+        b.addEventListener('click', function () {
+          Array.prototype.forEach.call(btns, function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+          rule = +b.getAttribute('data-r'); mode = b.getAttribute('data-m');
+          flipX = (W * 0.56) | 0; flipT = mode === 'pulse' ? 3 : 1;
+          seed(); draw();
+        });
+      });
+      size();
+      if ('ResizeObserver' in window) new ResizeObserver(size).observe(box);
+      window.addEventListener('resize', size);
+      dials.push({ redraw: draw });
+    });
+  }
+
   /* ---------- mounting & the shared animation loop ---------- */
   function mount(fig) {
     var make = ENGINES[fig.dataset.ca], frameEl = fig.querySelector('.frame');
@@ -690,7 +774,7 @@
     requestAnimationFrame(loop);
   }
 
-  function retheme() { readTheme(); for (var i = 0; i < live.length; i++) { live[i].C = readColors(live[i].fig); if (live[i].redraw) live[i].redraw(); } drawCovers(); drawStamps(); }
+  function retheme() { readTheme(); for (var i = 0; i < live.length; i++) { live[i].C = readColors(live[i].fig); if (live[i].redraw) live[i].redraw(); } drawCovers(); drawStamps(); for (var j = 0; j < dials.length; j++) dials[j].redraw(); }
 
   function init() {
     readTheme();
@@ -698,6 +782,7 @@
     drawCovers();
     drawStamps();
     drawTrailStamps();
+    initRuleDials();
     initEndpaper();
     requestAnimationFrame(loop);
     if (window.matchMedia) {

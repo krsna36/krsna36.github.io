@@ -189,6 +189,61 @@
     }
   }
 
+  /* ---------- mobile deck switchers: turns stacked lists into tappable cards on phones ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mobile-deck]'), function (list) {
+    var items = Array.prototype.filter.call(list.children, function (c) { return c.tagName === 'LI'; });
+    if (items.length < 2) return;
+    var bar = document.createElement('div');
+    bar.className = 'deck-tabs'; bar.setAttribute('role', 'tablist');
+    items.forEach(function (li, i) {
+      var label = li.getAttribute('data-tab') || (li.querySelector('h3, .desk-title') && li.querySelector('h3, .desk-title').textContent) || ('0' + (i + 1));
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'deck-tab'; btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      btn.textContent = label;
+      if (i === 0) li.classList.add('on');
+      btn.addEventListener('click', function () {
+        items.forEach(function (o, j) { o.classList.toggle('on', j === i); });
+        Array.prototype.forEach.call(bar.children, function (b, j) { b.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+        window.dispatchEvent(new Event('resize'));
+      });
+      bar.appendChild(btn);
+    });
+    list.parentNode.insertBefore(bar, list);
+  });
+
+  /* ---------- collapsible news archive: keeps home crisp ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('ul.news[data-fold]'), function (ul) {
+    var keep = parseInt(ul.getAttribute('data-fold'), 10);
+    var items = ul.querySelectorAll(':scope > li');
+    if (!(keep > 0) || items.length <= keep + 1) return;
+    var extra = items.length - keep, open = false;
+    function sync() {
+      Array.prototype.forEach.call(items, function (li, i) { li.hidden = !open && i >= keep; });
+      btn.textContent = open ? 'Show fewer −' : 'Earlier updates (' + extra + ') +';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'btn news-more';
+    btn.addEventListener('click', function () { open = !open; sync(); });
+    sync();
+    ul.insertAdjacentElement('afterend', btn);
+  });
+
+  /* ---------- gentle editorial reveal on scroll ---------- */
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    var els = document.querySelectorAll('.desk, .passport, .book-card, .block');
+    var rio = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+    Array.prototype.forEach.call(els, function (el) {
+      if (el.getBoundingClientRect().top > window.innerHeight * 0.96) { el.classList.add('reveal'); rio.observe(el); }
+    });
+  }
+
   /* ---------- footer year ---------- */
   Array.prototype.forEach.call(document.querySelectorAll('[data-year]'), function (el) { el.textContent = new Date().getFullYear(); });
 })();

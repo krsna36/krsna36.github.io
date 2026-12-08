@@ -36,10 +36,14 @@
       '<div class="reader-stage"><button type="button" class="reader-turn prev" aria-label="Previous page">‹</button>' +
       '<canvas class="reader-page" role="img"></canvas>' +
       '<button type="button" class="reader-turn next" aria-label="Next page">›</button></div>' +
-      '<div class="reader-foot"><input class="reader-seek" type="range" min="0" step="1" aria-label="Go to page"></div>';
+      '<div class="reader-foot">' +
+      '<button type="button" class="reader-btn prev" aria-label="Previous page">← Prev</button>' +
+      '<input class="reader-seek" type="range" min="0" step="1" aria-label="Go to page">' +
+      '<button type="button" class="reader-btn next" aria-label="Next page">Next →</button></div>';
     document.body.appendChild(el);
     var cv = el.querySelector('canvas'), ctx = cv.getContext('2d'), stage = el.querySelector('.reader-stage');
     var seek = el.querySelector('.reader-seek'), count = el.querySelector('.reader-count');
+    var prevBtns = el.querySelectorAll('.prev'), nextBtns = el.querySelectorAll('.next');
     el.querySelector('.reader-title').textContent = title;
     seek.max = N - 1;
     ['contextmenu', 'dragstart', 'selectstart', 'copy'].forEach(function (ev) { el.addEventListener(ev, function (e) { e.preventDefault(); }); });
@@ -71,7 +75,8 @@
     }
     function decide() {
       var r = stage.getBoundingClientRect();
-      var A = { w: r.width - 96, h: r.height - 8 };
+      var pad = r.width < 640 ? 16 : 96;
+      var A = { w: Math.max(120, r.width - pad), h: Math.max(120, r.height - 8) };
       spread = A.w > 760 && A.w / A.h > aspect * 1.55;
       return A;
     }
@@ -95,6 +100,8 @@
       count.textContent = (a === b ? a : a + '–' + b) + ' / ' + N;
       cv.setAttribute('aria-label', title + ', page ' + (a === b ? a : a + ' to ' + b) + ' of ' + N);
       seek.value = vis[0];
+      Array.prototype.forEach.call(prevBtns, function (btn) { btn.disabled = vis[0] === 0; });
+      Array.prototype.forEach.call(nextBtns, function (btn) { btn.disabled = vis[vis.length - 1] >= N - 1; });
       store('reader:' + m.id, String(vis[0]));
       for (var k = 1; k <= 3; k++) { if (vis[vis.length - 1] + k < N) page(vis[vis.length - 1] + k, function () {}); }
       if (vis[0] - 1 >= 0) page(vis[0] - 1, function () {});
@@ -105,17 +112,26 @@
       else pos = Math.max(0, vis[0] - 1);
       render();
     }
-    function open() { el.hidden = false; document.documentElement.classList.add('reading-mode'); var saved = +store('reader:' + m.id); pos = saved > 0 && saved < N ? saved : 0; render(); el.querySelector('.reader-turn.next').focus(); }
+    function open() { el.hidden = false; document.documentElement.classList.add('reading-mode'); var saved = +store('reader:' + m.id); pos = saved > 0 && saved < N ? saved : 0; render(); (el.querySelector('.reader-btn.next') || el.querySelector('.reader-turn.next')).focus(); }
     function close() { el.hidden = true; document.documentElement.classList.remove('reading-mode'); }
 
-    el.querySelector('.prev').addEventListener('click', function () { go(-1); });
-    el.querySelector('.next').addEventListener('click', function () { go(1); });
+    Array.prototype.forEach.call(prevBtns, function (btn) { btn.addEventListener('click', function () { go(-1); }); });
+    Array.prototype.forEach.call(nextBtns, function (btn) { btn.addEventListener('click', function () { go(1); }); });
     el.querySelector('.reader-close').addEventListener('click', close);
     seek.addEventListener('input', function () { pos = +seek.value; render(); });
-    cv.addEventListener('click', function (e) { var r = cv.getBoundingClientRect(); go(e.clientX - r.left > r.width / 2 ? 1 : -1); });
-    var sx = null;
+    var sx = null, swiped = false;
+    cv.addEventListener('click', function (e) {
+      if (swiped) { swiped = false; return; }
+      var r = cv.getBoundingClientRect(); go(e.clientX - r.left > r.width / 2 ? 1 : -1);
+    });
     cv.addEventListener('pointerdown', function (e) { sx = e.clientX; });
-    cv.addEventListener('pointerup', function (e) { if (sx !== null && Math.abs(e.clientX - sx) > 50) { go(e.clientX < sx ? 1 : -1); e.preventDefault(); } sx = null; });
+    cv.addEventListener('pointerup', function (e) {
+      if (sx !== null && Math.abs(e.clientX - sx) > 45) {
+        swiped = true; go(e.clientX < sx ? 1 : -1);
+        setTimeout(function () { swiped = false; }, 350);
+      }
+      sx = null;
+    });
     document.addEventListener('keydown', function (e) {
       if (el.hidden) return;
       if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { go(1); e.preventDefault(); }

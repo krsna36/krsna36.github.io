@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple rules · Krishna</title>
+<meta name="description" content="Why every page of this site keeps a cellular automaton, and what they have to do with my research.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Simple rules">
+<meta property="og:description" content="Why every page of this site keeps a cellular automaton, and what they have to do with my research.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.className+=' js';try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="post" data-endpaper="lace" data-seed="simple-rules">
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+
+<!-- chrome:header -->
+<header class="letterhead">
+  <a class="wordmark" href="../index.html">Krishna</a>
+  <nav class="nav" aria-label="Site">
+    <a href="../research.html">Research</a>
+    <a href="../thoughts.html" aria-current="page">Thoughts</a>
+    <a href="../side-quests.html">Side-quests</a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">◐</button>
+  </nav>
+</header>
+<!-- /chrome:header -->
+
+<main id="main">
+<article class="reading">
+  <header class="post-head">
+    <div class="kicker"><a href="../thoughts.html">← Thoughts</a><time datetime="2026-11">Nov 2026</time><span class="len" data-reading-time>Short read · 4 min</span></div>
+    <h1>Simple rules</h1>
+    <p class="dek">Why every page of this site keeps a cellular automaton, and what they have to do with my research.</p>
+  </header>
+
+  <div class="prose" data-words>
+    <p>I’m not a mathematician, and I’ve never taken a course on chaos theory. But there’s one idea I keep running into from very different directions, and it’s the reason this site keeps a small live automaton on every page.</p>
+
+    <p>The idea is this: simple things, following simple rules and interacting only with their neighbours, can produce behaviour that nobody designed, and that nobody could have predicted just by reading the rules.</p>
+
+    <h2>Four rules and a universe</h2>
+    <p>In 1970 the mathematician John Conway invented a game with no players. Take a grid of cells, each alive or dead. At every tick, a dead cell with exactly three live neighbours comes alive, a live cell with two or three live neighbours survives, and everything else dies or stays dead. That’s the whole game.<span class="sn"></span><span class="sidenote">Martin Gardner, “Mathematical Games: The fantastic combinations of John Conway’s new solitaire game ‘life’”, <i>Scientific American</i>, October 1970.</span> Martin Gardner described it in <i>Scientific American</i> that October, and people have been staring at it ever since.</p>
+    <p>What comes out of those rules is absurd. Gliders that walk diagonally across the grid. Guns that fire gliders forever. Patterns that take more than a thousand generations to calm down (the R-pentomino is five cells and needs 1,103). People have built working computers inside it. And because Life can compute anything a computer can, some questions about its future are provably undecidable: you can know every rule and still be unable to say, in general, what happens next without simply running it and watching.<span class="sn"></span><span class="sidenote">If you’ve watched Alex Garland’s <i>Devs</i>, you know the feeling: a universe that is completely determined and still impossible to see ahead of.</span></p>
+
+    <h2>Order on the far side of noise</h2>
+    <p>The side-quests page rests on Langton’s ants, from Chris Langton in 1986. It’s even simpler. An ant on a grid turns right on white squares and left on black ones, flips the square it’s on, and steps forward. For about ten thousand steps it makes what looks like noise. Then, with nothing in the rules asking for it, it starts building a “highway”: a repeating pattern that marches off diagonally forever.<span class="sn"></span><span class="sidenote">Every finite starting pattern that’s been tried eventually produces a highway. Whether that is always true is still an open problem, though it has been proved that the ant’s path can never stay bounded.</span></p>
+    <p>I find that genuinely moving, and not only as a metaphor for doing research.</p>
+
+    <h2>One flipped cell</h2>
+    <p>The research page rests on an elementary cellular automaton: one row of cells, each updated from itself and its two neighbours, with time running down the page. There are only 256 such rules. Stephen Wolfram catalogued them in the 1980s and found every kind of behaviour you could ask for. Some freeze, some repeat, rule 30 is chaotic enough that Mathematica once used it to generate random numbers, and rule 110 was later proved by Matthew Cook to be capable of universal computation.<span class="sn"></span><span class="sidenote">S. Wolfram, “Statistical mechanics of cellular automata”, <i>Rev. Mod. Phys.</i> 55 (1983); M. Cook, “Universality in elementary cellular automata”, <i>Complex Systems</i> 15 (2004).</span></p>
+    <p>Touch it and you flip a single cell, and everything that changes because of it lights up. Under rule 90 the difference draws a perfect Sierpiński triangle. Under rule 30 it explodes. Under rule 110 it sends out particles that collide and interact. It’s the closest thing I know to a picture of sensitive dependence on initial conditions, and also, I think, a decent picture of why interpretability is hard.</p>
+
+    <h2>The same mind, twice</h2>
+    <p>The home page rests on a reaction–diffusion system. In 1952 Alan Turing proposed that two chemicals, reacting with each other and diffusing at different rates, could break a uniform tissue into spots and stripes. Two years earlier he had written the paper with the imitation game in it. I love that the same person asked both questions: how might a machine come to think, and how does a leopard come to have spots? In a way they are the same question.<span class="sn"></span><span class="sidenote">A. M. Turing, “Computing machinery and intelligence”, <i>Mind</i> 59 (1950); “The chemical basis of morphogenesis”, <i>Phil. Trans. R. Soc. B</i> 237 (1952). The home page runs the Gray–Scott model, a later and simpler cousin of Turing’s idea.</span></p>
+
+    <h2>Why this is on a research site</h2>
+    <p>It took me an embarrassingly long time to notice that this idea runs through my own work.</p>
+    <p>The first serious robot I worked on was a quadruped whose gait came from a central pattern generator: a few coupled oscillators that, wired together, produce rhythmic walking without anyone choreographing each leg. The only paper I’ve written alone is a swarm algorithm modelled on how honeybees forage, where no single bee knows the plan. My master’s thesis built invented worlds, each governed by a handful of rules, to test whether an embodied agent could learn a domain it had never seen. The Game of Life was at the back of my mind the whole time, though it never made it into the paper. And the thing I spend my days on now, a language model, is in some sense the strangest automaton of all: one simple rule, <i>predict the next token</i>, applied at enormous scale, producing behaviour its own builders keep being surprised by.</p>
+    <p>That last example is also where the beauty gets uncomfortable. Emergence is wonderful to watch at the top of a web page. It is much less wonderful in a system that moves through the physical world, or answers questions for millions of people, when nobody can say why it did what it did. A lot of what I care about, interpretable pipelines for robots, world models you can check before they act, safeguards that survive in open models, comes from wanting to keep the wonder and lose the blindness.</p>
+    <p>So every page here opens on one small universe, running. Go and touch it. Nothing you do will break it, and nothing it does was designed.</p>
+  </div>
+
+  <footer class="endmatter">
+    <div class="share"><button class="btn" type="button" data-copy>Copy link</button><a class="btn" data-share="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a><a class="btn" data-share="x" href="#" target="_blank" rel="noopener">X</a><a class="btn" data-share="mail" href="#">Email</a></div>
+    <nav class="pn" aria-label="More thoughts"><a href="two-lenses.html"><span>Previous</span>Two lenses</a></nav>
+  </footer>
+</article>
+</main>
+
+<!-- chrome:footer -->
+<footer class="colophon">
+  <span>© <span data-year>2026</span> Krishna · Bangalore</span>
+  <span>This page opens on a live cellular automaton; move across it. <a href="../thoughts/simple-rules.html">Why?</a></span>
+</footer>
+<!-- /chrome:footer -->
+
+</div>
+<script src="../assets/automata.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

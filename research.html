@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · Krishna</title>
+<meta name="description" content="Research: how language models and agents come to know things, interpretable embodied AI, and robots for infrastructure. Publications from IBM Research, IIT Madras and the University of Vermont.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Research · Krishna">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.className+=' js';try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="inner" data-endpaper="lace">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+
+<!-- chrome:header -->
+<header class="letterhead">
+  <a class="wordmark" href="index.html">Krishna</a>
+  <nav class="nav" aria-label="Site">
+    <a href="research.html" aria-current="page">Research</a>
+    <a href="thoughts.html">Thoughts</a>
+    <a href="side-quests.html">Side-quests</a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">◐</button>
+  </nav>
+</header>
+<!-- /chrome:header -->
+
+<main id="main">
+  <h1>Research</h1>
+  <div class="grid g-7-5">
+    <p class="lead">I started in mechanical engineering and physical robots, got pulled into language models and agents along the way, and now work across both seams: how systems represent knowledge, keep learning, and act reliably in real settings.</p>
+    <p>Looking back, none of it was a straight line—each project opened a door to the next, from hardware in Chennai and Vermont to continual learning, knowledge representations and agent harnesses at IBM Research. Most of these began in curiosity and grew into impact, or lived in both from the start (<a href="thoughts/two-lenses.html">how I think about the two lenses</a>).</p>
+  </div>
+
+  <h2 class="sec">Now · IBM Research, Bangalore</h2>
+  <div class="grid g-2">
+    <div class="block" id="wikibench">
+      <h3>Knowledge representation for agents · WikiBench</h3>
+      <p class="where">2026– · preprint coming soon</p>
+      <p>We still don’t fully know how memory works in our own heads, only how much it matters. One growing pattern has agents compile a corpus into a persistent, interlinked “LLM wiki” instead of retrieving raw chunks at query time. Downstream scores can’t tell you whether the wiki itself is any good, so WikiBench measures it directly—fidelity and hallucination, structural health, and update discipline—across 106,884 gold claims and 112 wikis built by different pipelines and models. The headline is a fidelity–maintainability trade-off: the larger and more faithful a wiki, the more often a later revision leaves contradicting pages behind.</p>
+    </div>
+    <div class="block" id="agents">
+      <h3>Agent harnesses, context &amp; skill optimisation</h3>
+      <p class="where">2026– · ongoing (details non-disclosable for now)</p>
+      <p>Broadly exploring how to engineer and optimise agent harnesses, context, and reusable skills so capabilities actually scale in real production scenarios rather than merely hill-climbing benchmarks—sitting alongside published lines of work such as GEPA, SkillOpt and WikiSkill. The specific approach we are developing internally is non-disclosable at the moment.</p>
+      <p class="dim">Reading, not yet researching: whether safeguards on open-weight models can be made to survive fine-tuning. Some of that thinking is in <a href="thoughts/frugal-stack.html">The stack we can afford</a>.</p>
+    </div>
+  </div>
+
+  <h2 class="sec">Master’s thesis · IIT Madras, 2025–26</h2>
+  <div class="grid g-7-5">
+    <div class="block" id="order">
+      <h3>ORDER: does the robot really know the world?</h3>
+      <p class="where">DIRo Lab · advisor Dr. Anuj Tiwari · <a href="https://arxiv.org/abs/2609.22285">arXiv</a></p>
+      <p>When an embodied agent operates in an unfamiliar, safety-critical domain—say a pharmacy dispenser, a hazardous-materials handler, or a specialised facility—how do you know its language model has genuinely learned that domain rather than recalled something vaguely similar? ORDER answers through actual world-building: a 342,000-token fictitious world with its own physics, mechanics, ontologies and governing laws that no model could have seen before, shaped in the back of my mind by cellular automata and emergent systems. Without adaptation, GPT-4.1 scores below chance on its spatial task because its real-world priors fight the invented physics. After continual pre-training, small models generalise to scenes they have never encountered.</p>
+      <p>Carried through to a robot pipeline that writes Behavior Trees a person can inspect and edit, small, fully offline models beat GPT-4.1 even when it is given retrieval over the same world.</p>
+    </div>
+    <dl class="facts">
+      <dt>World</dt><dd>342,000 tokens of invented physics, ontologies and governing laws, absent from every pre-training corpus</dd>
+      <dt>Tests</dt><dd>a 500-question knowledge benchmark, and safe ordering of objects in seen and unseen scenes</dd>
+      <dt>Robot</dt><dd>readable, editable Behavior Trees on a simulated iiwa7 arm</dd>
+      <dt>Result</dt><dd>τ 0.848 for small offline models against 0.606 for GPT-4.1 with retrieval</dd>
+    </dl>
+  </div>
+
+  <h2 class="sec">Internship · IBM Research, Gurugram, 2025</h2>
+  <div class="grid g-7-5">
+    <div class="block" id="dkl">
+      <h3>New knowledge for instruction-tuned models</h3>
+      <p class="where">With Yatin Nandwani and Dinesh Raghu · <a href="https://arxiv.org/abs/2609.02685">DKL on arXiv</a></p>
+      <p>Instruction-tuned models follow instructions well but don’t know your documents, and teaching them new knowledge usually costs some of that instruction-following. I worked on domain adaptation with IBM Redbooks data: when to stop continual pre-training, and how to merge task vectors so a model gains the domain without losing its general abilities, in a RAG setting. This became part of DKL, which learns the knowledge in the base model and merges it into the instruct model.</p>
+    </div>
+  </div>
+
+  <h2 class="sec" id="uvm">Internship · University of Vermont, 2024</h2>
+  <p class="prose-w">A summer research internship on “robots for sustainable infrastructure” with Prof. Dryver Huston and Prof. Tian Xia, alongside my co-intern Evan Trombley: my first time abroad, and two projects that stayed with me long after.</p>
+  <div class="grid g-2">
+    <div class="block" id="hive">
+      <h3>HIVE: robots for culverts</h3>
+      <p class="where">For the Vermont Agency of Transportation · 2024–26</p>
+      <p>Small culverts, under a metre across, carry stormwater under roads, and people can’t safely crawl into them. I worked on HIVE 2.1, a simplified, reproducible inspection robot that we tested in real culverts, and then on HIVE 3.0, a swarm of low-cost follower robots that relay video through radio-absorbing, GPS-denied pipes; its camera-only follower costs about 1% of a typical culvert-inspection robot. I stayed in touch with the group for almost two years, up to the project’s final report.</p>
+    </div>
+    <div class="block" id="tap-and-listen">
+      <h3>Tap and Listen: a drone that listens to bridges</h3>
+      <p class="where">With Evan Trombley · poster at TIDC 2024, University of Maine</p>
+      <p>Bridge decks decay from underneath: water, temperature swings and wear open voids and delaminations in the concrete, and over roads that is a real hazard. In 2023 a piece of an overpass on Maine’s I-295 fell through a car’s windshield. Tap and Listen puts impact-echo inspection on a drone that taps the underside and listens. We compared a mechanical tapper with a lighter solenoid one, which gave cleaner echoes, and fought the propellers, whose noise spans the very band the taps live in. FFT and Hilbert–Huang analysis told solid concrete from voids, feeding a small neural network behind a “Concrete Defect Detector” web app. Evan presented the poster on our behalf at the Transportation Infrastructure Durability Center’s 2024 conference.</p>
+    </div>
+  </div>
+
+  <h2 class="sec">Publications</h2>
+  <p class="meta" style="margin-bottom:1.2rem">Also on <a href="https://scholar.google.com/citations?user=kfFqsAEAAAAJ&amp;hl=en">Google Scholar</a> and <a href="https://orcid.org/0009-0005-4136-3005">ORCID</a>. My name appears as Sai Krishna Reddy Sathi, S. S. K. Reddy or Krishna Reddy.</p>
+  <div class="pubyear"><span class="y">2026</span><ul class="pubs">
+    <li><span class="pub-title">ORDER: A Fictitious-World Benchmark for Domain-Adaptive Embodied AI</span>
+      <span class="pub-authors"><b>Sai Krishna Reddy Sathi</b>, Anuj Tiwari</span>
+      <span class="pub-venue">arXiv:2609.22285 [cs.RO]</span>
+      <span class="pub-links"><a href="https://arxiv.org/abs/2609.22285">arXiv</a><a href="https://arxiv.org/pdf/2609.22285">PDF</a></span></li>
+    <li><span class="pub-title">DKL: Decoupled Knowledge Learning for Instruction-Tuned Language Models</span>
+      <span class="pub-authors">Kushagra Bhushan, Meghanadh Pulivarthi, <b>Sai Krishna Reddy Sathi</b>, Gaurav Pandey, Sonam Gupta, Vineet Kumar, Jaydeep Sen, Yatin Nandwani, Sachindra Joshi, Dinesh Raghu</span>
+      <span class="pub-venue">arXiv:2609.02685 <span class="pub-note">· work done during my internship at IBM Research</span></span>
+      <span class="pub-links"><a href="https://arxiv.org/abs/2609.02685">arXiv</a></span></li>
+    <li><span class="pub-title">Hydraulic Inspection Vehicle Explorer (HIVE) Culvert Upgrade</span>
+      <span class="pub-authors">Dryver Huston, Tian Xia, Brandon Gamble, Evan Trombley, <b>Krishna Reddy</b>, Alexander Hoefer, Alireza Fath, Leah Dennis</span>
+      <span class="pub-venue">Final report 2026-02, Vermont Agency of Transportation, March 2026</span>
+      <span class="pub-links"><a href="https://rosap.ntl.bts.gov/view/dot/94027">Report</a></span></li>
+  </ul></div>
+  <div class="pubyear"><span class="y">2025</span><ul class="pubs">
+    <li><span class="pub-title">HeSARIC: A Heterogeneous Cyber–Physical Robotic Swarm Framework for Structural Health Monitoring with Augmented Reality Representation</span>
+      <span class="pub-authors">Alireza Fath, Christoph Sauter, Yi Liu, Brandon Gamble, Dylan Burns, Evan Trombley, <b>Sai Krishna Reddy Sathi</b>, Tian Xia, Dryver Huston</span>
+      <span class="pub-venue">Micromachines 16(4):460</span>
+      <span class="pub-links"><a href="https://doi.org/10.3390/mi16040460">DOI</a></span></li>
+    <li><span class="pub-title">Improved Culvert Inspection with the Hydraulic Inspection Vehicle Explorer 3.0</span>
+      <span class="pub-authors">Brandon Gamble, Evan Trombley, <b>Krishna Reddy</b>, Dryver Huston, Tian Xia</span>
+      <span class="pub-venue">Proc. SPIE 13477, Autonomous Systems: Sensors, Processing, and Security for Ground, Air, Sea, and Space Vehicles and Infrastructure</span>
+      <span class="pub-links"><a href="https://doi.org/10.1117/12.3054802">DOI</a></span></li>
+  </ul></div>
+  <div class="pubyear"><span class="y">2024</span><ul class="pubs">
+    <li><span class="pub-title">Tap and Listen: UAV-Mounted Impact Echo System for Bridge Underside Inspection</span>
+      <span class="pub-authors"><b>Sai Krishna Reddy Sathi</b>, Evan Trombley · advisors Dryver Huston, Tian Xia</span>
+      <span class="pub-venue">Poster, Transportation Infrastructure Durability Center (TIDC) 2024 conference, University of Maine · presented by Evan Trombley</span></li>
+    <li><span class="pub-title">A Simplified Approach to Culvert Inspection Robot Design: Enhancing Reproducibility</span>
+      <span class="pub-authors">Evan Trombley, <b>Sai Krishna Reddy Sathi</b>, Tian Xia, Dryver Huston</span>
+      <span class="pub-venue">Preprint <span class="pub-note">· the HIVE 2.1 work</span></span>
+      <span class="pub-links"><a href="https://doi.org/10.13140/RG.2.2.30498.95684">DOI</a></span></li>
+    <li><span class="pub-title">Adaptive Sensor Placement Inspired by Bee Foraging: Towards Efficient Environment Monitoring</span>
+      <span class="pub-authors"><b>Sai Krishna Reddy Sathi</b></span>
+      <span class="pub-venue">arXiv:2411.15159</span>
+      <span class="pub-links"><a href="https://arxiv.org/abs/2411.15159">arXiv</a></span></li>
+  </ul></div>
+  <div class="pubyear"><span class="y">2023</span><ul class="pubs">
+    <li><span class="pub-title">InnoGuideGPT: Integrating Conversational Interface and Command Interpretation for Navigation Robots</span>
+      <span class="pub-authors">Rahul Sundar, Shreyash Gadgil, Tankala Satya Sai, <b>Sathi Sai Krishna Reddy</b>, Gautam B, Ishita Mittal, Jyotsna Sree Guduguntla, Pujala Shanmukesh (equal contribution)</span>
+      <span class="pub-venue">Third International Conference on AI-ML Systems (AIMLSystems 2023), Bangalore</span>
+      <span class="pub-links"><a href="https://doi.org/10.1145/3639856.3639915">DOI</a></span></li>
+  </ul></div>
+
+  <h2 class="sec">Earlier projects · IIT Madras</h2>
+  <div class="grid g-2">
+    <div class="block" id="samvid">
+      <h3>SAMVID</h3>
+      <p class="where">2024–25 · one of the leads, iBot Club, Centre for Innovation</p>
+      <p>A spin-off from InnoGuide built for India’s first Constitution Museum at O.P. Jindal Global University—a full guide robot delivered by a student team. Alongside co-leading and mentoring the team, I worked on and mentored controls, mechanical design, and visual-inertial odometry (VIO).</p>
+    </div>
+    <div class="block" id="innoguide">
+      <h3>InnoGuide</h3>
+      <p class="where">2023–24 · project head, iBot Club · mentored by Rahul Sundar · <a href="https://doi.org/10.1145/3639856.3639915">InnoGuideGPT</a></p>
+      <p>I led a team of sixteen building a humanoid guide robot for the Centre for Innovation that could find its way around the building and answer visitors’ questions. InnoGuideGPT wired a language model into its voice interface and navigation commands, and we presented it at AIMLSystems 2023. It was also my way into NLP.</p>
+    </div>
+    <div class="block" id="swarm">
+      <h3>A swarm that forages like bees</h3>
+      <p class="where">2024 · independent, sole author · <a href="https://arxiv.org/abs/2411.15159">arXiv</a></p>
+      <p>A hybrid of the Artificial Bee Colony algorithm and Lévy flights for adaptive sensor placement, steered by hotspots that domain experts mark on a heatmap. In simulation, five UAVs covered a 100 × 100 grid in 227.5 seconds. Written for forest-canopy monitoring, with search and rescue in mind.</p>
+    </div>
+    <div class="block" id="bhoominestham">
+      <h3>BhoomiNestham</h3>
+      <p class="where">2023–24 · with Prof. Mitesh Khapra · for the Anakapalli district administration</p>
+      <p>A retrieval-augmented assistant that answers citizens’ questions about land procedures in Telugu, grounded in Andhra Pradesh’s legal documents.</p>
+    </div>
+    <div class="block" id="bcb">
+      <h3>Beach Cleaning Bot</h3>
+      <p class="where">2022–23 · project member, iBot Club</p>
+      <p>An autonomous track-chain vehicle for picking trash out of beach sand. I worked on control, GPS navigation and the terramechanics that sized the drivetrain. The drivetrain didn’t survive real sand, so my navigation code never got a fair test; I learned more from that than from most things that worked. (It still looked impressive enough for KBS World TV.)</p>
+    </div>
+    <div class="block" id="lab">
+      <h3>Gaits and brakes</h3>
+      <p class="where">2023 · Dr. P. V. Manivannan’s lab</p>
+      <p>A summer designing central-pattern-generator controllers for a quadruped, rhythmic walking from a handful of coupled oscillators. Then eight months on a fuzzy controller for recovering more energy through regenerative braking in electric vehicles without locking the wheels: interesting findings, no paper, and a lot of lessons.</p>
+    </div>
+  </div>
+
+  <h2 class="sec">Teaching &amp; service</h2>
+  <div class="grid g-3">
+    <div class="block"><h3>Mentor, Saathi</h3><p class="where">IIT Madras · 2024–25</p></div>
+    <div class="block"><h3>iBot Club</h3><p class="where">Coordinator 2022–23, then project head 2023–25 · Centre for Innovation</p></div>
+    <div class="block"><h3>Summer school teacher</h3><p class="where">Centre for Innovation · 2021</p></div>
+  </div>
+</main>
+
+<!-- chrome:footer -->
+<footer class="colophon">
+  <span>© <span data-year>2026</span> Krishna · Bangalore</span>
+  <span>Every page opens on a live cellular automaton; move across it. <a href="thoughts/simple-rules.html">Why?</a></span>
+</footer>
+<!-- /chrome:footer -->
+
+</div>
+<script src="assets/automata.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

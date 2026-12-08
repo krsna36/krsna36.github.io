@@ -1,0 +1,19 @@
+# Private working notes: never commit or publish
+_private/
+
+# Source material you dropped in for me to read. Keep it out of the public repo:
+# wikibench.pdf is an unreleased draft, and some publisher PDFs shouldn't be re-hosted.
+# Files meant for the site are copied into books/files/ or papers/ instead.
+my publications/
+writings/
+
+# OS clutter
+.DS_Store
+
+# Photo originals (full size, with metadata). The site uses the resized copies in photos/ and photos/thumbs/.
+photos/originals/
+Profile Pic/
+
+# Local test files and essay template
+_test_*.html
+thoughts/_template.html

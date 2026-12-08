@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The stack we can afford · Krishna</title>
+<meta name="description" content="What a frugal Indian AI stack could look like, layer by layer, which layers are worth fighting for, and the catch that comes with open weights.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="The stack we can afford">
+<meta property="og:description" content="What a frugal Indian AI stack could look like, layer by layer, and the catch that comes with open weights.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.className+=' js';try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="post" data-endpaper="lace" data-seed="frugal-stack">
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+
+<!-- chrome:header -->
+<header class="letterhead">
+  <a class="wordmark" href="../index.html">Krishna</a>
+  <nav class="nav" aria-label="Site">
+    <a href="../research.html">Research</a>
+    <a href="../thoughts.html" aria-current="page">Thoughts</a>
+    <a href="../side-quests.html">Side-quests</a>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">◐</button>
+  </nav>
+</header>
+<!-- /chrome:header -->
+
+<main id="main">
+<article class="reading">
+  <header class="post-head">
+    <div class="kicker"><a href="../thoughts.html">← Thoughts</a><time datetime="2026-11">Nov 2026</time><span class="len" data-reading-time>Long read · 15 min</span></div>
+    <h1>The stack we can afford</h1>
+    <p class="dek">What a frugal Indian AI stack could look like, layer by layer, which layers are worth fighting for, and the catch that comes with open weights.</p>
+  </header>
+
+  <div class="prose" data-words>
+    <p>Every few months someone asks me whether India should build its own GPT. It’s a fair question, and I think it’s the wrong first one.</p>
+    <p>My first real contact with language models in India wasn’t really about a model. It was a district administration in Andhra Pradesh that wanted citizens to be able to ask, in Telugu, what the procedure was for their land problem, and get an answer grounded in the state’s own documents. The model was the easy part. The hard parts were everything around it: which documents, in which language, phrased how, for someone who may never have typed into a chatbot before. That project quietly rearranged my sense of where the problems are.</p>
+    <p>So this is an attempt to think the question through properly, layer by layer, and to stress-test my own favourite answer. That answer is that India’s leverage lies less in the models than in the systems we build around them, and that the best of those systems will be small, open and frugal. It comes with a catch I’ll get to at the end, and I don’t think the catch is optional.</p>
+
+    <h2>The stack, from the ground up</h2>
+    <p>Roughly, building AI for a country involves these layers:</p>
+    <ol>
+      <li><b>Energy</b>: the power to run everything.</li>
+      <li><b>Chips</b>: the hardware itself.</li>
+      <li><b>Compute</b>: data centres and the GPUs in them.</li>
+      <li><b>Data</b>: text, speech and images, and the rights to use them.</li>
+      <li><b>Models</b>: foundation models, large and small.</li>
+      <li><b>Systems</b>: retrieval, knowledge representation, agents, the harnesses around models, and evaluation.</li>
+      <li><b>Applications</b>: the actual thing someone uses.</li>
+      <li><b>The last mile</b>: language, devices, connectivity, cost and trust.</li>
+    </ol>
+    <p>The public conversation in India spends most of its energy on layers 2, 3 and 5. I want to argue that most of the leverage is in layers 6 to 8, with a careful bet on layer 4.</p>
+
+    <h2>Where not to fight, yet</h2>
+    <p>Start with chips. India’s first commercial fab, the Tata–PSMC plant at Dholera, is designed for mature process nodes, 28 nanometres and above.<span class="sn"></span><span class="sidenote">Tata Electronics–PSMC fab, Dholera, Gujarat, approved by the Union Cabinet in February 2024.</span> That’s a genuinely important industrial step, because most of the chips in cars, appliances and power electronics are mature-node chips. But it is many generations away from the processes that make frontier AI accelerators. Nobody should expect Indian-made chips to matter for frontier AI this decade.</p>
+    <p>Compute is a similar story, if less stark. The IndiaAI Mission, approved in March 2024 with ₹10,372 crore over five years, has made subsidised GPUs available to Indian researchers and startups: tens of thousands of them, by the government’s count.<span class="sn"></span><span class="sidenote">IndiaAI Mission, Cabinet approval, 7 March 2024 (₹10,371.92 crore). GPU figures from PIB releases in 2025.</span> That’s a real achievement, and the hourly prices are low. But the frontier labs are building single clusters with hundreds of thousands of GPUs. Frontier pretraining is a capital race, and India won’t win a capital race against the richest companies in the world by being a little cheaper.</p>
+    <p>None of this means these layers don’t matter. They matter for a reason that has nothing to do with winning: dependency. In January 2025 the United States published an export-control framework for AI chips that put India in its middle tier, with caps on how much advanced compute it could import. It was rescinded four months later.<span class="sn"></span><span class="sidenote">The “Framework for Artificial Intelligence Diffusion” (US Bureau of Industry and Security, January 2025) placed India in Tier 2. It was rescinded in May 2025.</span> Four months is enough to remind you that access you don’t control can disappear. Sovereign compute is insurance, and insurance is worth paying for. It just isn’t a strategy.</p>
+    <p>The same goes for foundation models. Funding Indian foundation models, starting with Sarvam in 2025,<span class="sn"></span><span class="sidenote">Sarvam AI was selected in April 2025 as the first company to build a foundation model under the IndiaAI Mission.</span> makes sense for Indian languages, for capability, and for keeping people in the country who know how to train large models. But if the question is where India can make the biggest difference per rupee, I don’t think “a frontier model that’s slightly behind” is the answer.</p>
+
+    <h2>Where the leverage is</h2>
+    <p><b>The cost curve is on our side.</b> The price of a given level of capability is falling astonishingly fast: by one widely cited estimate, about ten times cheaper every year for the same quality.<span class="sn"></span><span class="sidenote">G. Appenzeller, “Welcome to LLMflation: LLM inference cost is going down fast”, a16z, November 2024. The cost of reaching the same MMLU score fell from $60 to $0.06 per million tokens between 2021 and 2024.</span> In practice this means yesterday’s frontier becomes tomorrow’s small model.<span class="sn"></span><span class="sidenote">Stanford AI Index 2025: the smallest model scoring above 60% on MMLU shrank from 540 billion parameters (PaLM, 2022) to 3.8 billion (Phi-3-mini, 2024), and the price of GPT-3.5-level inference fell more than 280-fold between late 2022 and late 2024.</span> A model that fits on a decent laptop today does things that needed a frontier API two or three years ago.</p>
+    <p>That changes what “frugal” means. Frugal isn’t the worse option for people who can’t afford the good one. It’s riding the cost curve deliberately: building systems that treat the model as a cheap, swappable part, and putting the cleverness in the system around it.</p>
+    <p>And frugal isn’t the point in itself. I care about it because the systems that would actually help the people around me have to be cheap and efficient enough to reach them. Here, that is simply what being effective costs.</p>
+    <p><b>Small models are good enough for much of the work.</b> A 2025 position paper from NVIDIA argued that small language models are “sufficiently powerful, inherently more suitable, and necessarily more economical” for many of the calls that agents actually make, which tend to be long chains of narrow, repetitive steps rather than open-ended genius.<span class="sn"></span><span class="sidenote">P. Belcak et al., “Small language models are the future of agentic AI”, NVIDIA Research, 2025. They estimate that serving a 7-billion-parameter model is 10–30 times cheaper than serving a 70–175-billion-parameter one.</span> My own work points the same way. Much of what makes a domain-specific system reliable isn’t the size of the model. It’s how the knowledge is represented, how the agent is scaffolded, and how it’s tested.</p>
+    <p><b>Indian constraints point to small, local and specialised.</b> The last mile in India looks like this: 22 scheduled languages and hundreds more; only about one person in ten who speaks any English at all;<span class="sn"></span><span class="sidenote">Census of India 2011: about 10.6% of people reported English as their first, second or third language.</span> phones rather than laptops; patchy connectivity outside cities; and very little tolerance for recurring costs. Well over 800 million Indians are now online,<span class="sn"></span><span class="sidenote">IAMAI–Kantar, “Internet in India 2024”: reported 886 million active internet users.</span> and most of the next few hundred million will arrive through cheap phones, in their own languages.</p>
+    <p>Every one of those constraints favours models that are small enough to run close to the user, good enough in Indian languages, and specialised for the task. As I understand him, it’s also where B. Ravindran at IIT Madras keeps landing: India-specific AI isn’t mainly about language or cultural alignment, but about AI <i>systems</i>, not just models, built to solve Indian problems.<span class="sn"></span><span class="sidenote">My paraphrase of his argument.</span></p>
+    <p><b>The systems layer is where interdisciplinary people shine.</b> Layer 6 is the least glamorous and, I think, the most important. It’s retrieval that works on scanned government orders. It’s representing a state’s land-records procedures so that a model can follow them. It’s an agent that improves from a handful of corrections instead of a labelled dataset. It’s evaluation built from how Indians actually use these tools, rather than translated American benchmarks. None of this needs a 400-billion-parameter model. All of it needs people who understand the domain as well as the model, which is exactly where people who wandered between fields have an edge.</p>
+
+    <h2>Stress test: won’t frontier APIs just get cheap enough?</h2>
+    <p>This is the strongest objection, and it’s partly right. For a lot of applications, calling a frontier API will be the cheapest and best option for years, and “frugal” must never become an excuse for worse answers.</p>
+    <p>But cost per token isn’t the only constraint. Latency matters for anything physical. Privacy matters for health and legal questions. Connectivity matters outside cities. Control matters when you need to know why something failed. And dependency matters, as that export rule showed. A sensible frugal stack uses frontier APIs where they are clearly better and small local models everywhere else, and it’s built so that the line between the two can move.</p>
+
+    <h2>Robots, eventually</h2>
+    <p>The part of this I’m most excited about, and least sure of, is robotics. I expect a wave of cheap, useful robots in India within a decade or so, built on exactly this kind of frugal stack, and I want to be part of it, whether by building something myself or by joining whoever is building it best.</p>
+    <p>Which problem it will start with, I honestly don’t know yet. India’s economics make the question harder than it looks: labour is cheap, so “replace a worker” rarely pays for itself, and the candidates people usually list for Indian robotics haven’t convinced me. What I am sure of is the shape of the answer. The robot will be cheap, repairable and good enough, rather than impressive. My time in Vermont taught me how much that matters: our culvert-inspection robots were designed around “cheaper and simpler”, and the camera-only follower robot we built cost about 1% of a typical commercial inspection robot.<span class="sn"></span><span class="sidenote">B. Gamble, E. Trombley, K. Reddy, D. Huston and T. Xia, “Improved culvert inspection with the Hydraulic Inspection Vehicle Explorer 3.0”, <i>Proc. SPIE</i> 13477 (2025).</span></p>
+    <p>Frugality here is about compute as much as hardware. A robot running on a small onboard computer can’t afford a giant model at every step, and it can’t count on a network connection either. The encouraging part is that small models can learn a domain surprisingly well. In my master’s thesis, small, fully offline models trained on a domain’s rules produced better plans than GPT-4.1 did when it was handed the same rules through retrieval.<span class="sn"></span><span class="sidenote">S. K. R. Sathi and A. Tiwari, “ORDER: A fictitious-world benchmark for domain-adaptive embodied AI”, arXiv:2609.22285 (2026): τ = 0.848 against 0.606 on the full perception-to-execution loop.</span></p>
+    <p>That’s also why I lean towards world models rather than end-to-end vision-language-action models. Part of it is practical: a world model gives you something to check before you act, and in the physical world being able to check before you act is most of the game. But mostly it’s a philosophy I buy. We don’t seem to learn the world by memorising its surface; we build an abstract picture of it and predict inside that picture,<span class="sn"></span><span class="sidenote">Y. LeCun, “A path towards autonomous machine intelligence”, 2022.</span> and I would like robots to learn the same way.</p>
+
+    <h2>The catch: open weights cut both ways</h2>
+    <p>Everything above depends on open models, whose weights anyone can download, run locally, fine-tune and build on. I would much rather India’s AI future rested on open weights than on two or three companies in one country, especially in the current geopolitical weather. But openness has a cost that I don’t think the frugal-AI conversation takes seriously enough.</p>
+    <p>When you release weights, you release the safeguards with them, and the safeguards can be taken off.</p>
+    <ul>
+      <li>In 2024, researchers showed that refusal in thirteen popular open chat models is mediated by a single direction inside the model. Remove that one direction and the model stops refusing.<span class="sn"></span><span class="sidenote">A. Arditi et al., “Refusal in language models is mediated by a single direction”, NeurIPS 2024. The technique is popularly called “abliteration”.</span> Thousands of these “abliterated” or “uncensored” models are now shared openly, some downloaded millions of times.<span class="sn"></span><span class="sidenote">Lin et al. (2025) identified over 11,000 uncensored models on Hugging Face, some with more than a million downloads.</span></li>
+      <li>Fine-tuning removes safety training cheaply. Researchers stripped it from Llama 2-Chat for under $200 of compute, and by 2024 the same could be done to Llama 3 8B in about a minute on a single GPU,<span class="sn"></span><span class="sidenote">P. Gade et al., “BadLlama”, 2023; S. Lermen et al., “LoRA fine-tuning efficiently undoes safety training in Llama 2-Chat 70B”, 2023; “Badllama 3”, 2024.</span> and even a closed model’s fine-tuning API could be jailbroken with ten examples for less than twenty cents.<span class="sn"></span><span class="sidenote">X. Qi et al., “Fine-tuning aligned language models compromises safety, even when users do not intend to!”, ICLR 2024.</span></li>
+    </ul>
+    <p>Does it matter? For most of the history of language models the honest answer was “less than people feared”. A 2024 RAND red-team study found no statistically significant difference between biological attack plans made with and without a language model.<span class="sn"></span><span class="sidenote">C. Mouton et al., “The operational risks of AI in large-scale biological attacks: results of a red-team study”, RAND, January 2024.</span> But the picture has moved. In 2025 a frontier model outperformed 94% of expert virologists on a test of practical lab troubleshooting,<span class="sn"></span><span class="sidenote">J. Götting et al., “Virology Capabilities Test (VCT)”, 2025. OpenAI’s o3 scored 43.8%.</span> and both Anthropic and OpenAI began shipping their strongest models under stricter biological-risk safeguards, as a precaution.<span class="sn"></span><span class="sidenote">Anthropic activated ASL-3 protections for Claude Opus 4 in May 2025; OpenAI treated ChatGPT Agent as “High” biological capability in July 2025.</span> Those safeguards sit on servers the labs control. An open model at the same level would ship without them, or with ones that come off. A 2026 RAND study put the open-weight version of the problem carefully: removing safety training is “highly feasible”, making a model better at biology is “harder”, but removing the safety training alone “could aid a realistic threat pathway”.<span class="sn"></span><span class="sidenote">RAND, report RR-A5112-1, September 2026.</span></p>
+    <p>And open models aren’t far behind. Epoch AI estimated in 2024 that the best open models trailed the closed frontier by about a year; by 2026 its estimate was about four months, though other evaluators measure it closer to eight.<span class="sn"></span><span class="sidenote">Epoch AI, “How far behind are open models?”, November 2024, and its 2026 comparison on the Epoch Capabilities Index. The US Center for AI Standards and Innovation put DeepSeek V4 Pro about eight months behind the frontier (May 2026).</span> If in a couple of years an open model is as capable as today’s frontier, someone with enough skill will be able to remove whatever safeguards it shipped with.</p>
+
+    <h2>Where I had to correct myself</h2>
+    <p>I used to put this as “open small models are more dangerous than big closed ones”. I now think that’s wrong in an important way. Danger tracks capability, and how easily the safeguards come off. It doesn’t track size. The small models that run on a phone or a laptop sit well below the capability levels anyone is seriously worried about. The hard case is frontier-class open weights, and those aren’t small: nobody runs a trillion-parameter model like Kimi K2.5, or DeepSeek V4 Pro at 1.6 trillion, on the hardware they own. So the frugal stack and the safety problem sit at opposite ends of the same spectrum. The real question is what happens as capability flows downhill into smaller models, because it always does.</p>
+
+    <h2>What might help</h2>
+    <p>The honest answer is that nothing fully works yet, and several things are worth working on.</p>
+    <ul>
+      <li><b>Safeguards that survive fine-tuning.</b> Tamper-resistant training (TAR) produced safeguards that held up against hundreds of steps of fine-tuning,<span class="sn"></span><span class="sidenote">R. Tamirisa et al., “Tamper-resistant safeguards for open-weight LLMs”, 2024.</span> but later evaluations found such defences more fragile than they looked,<span class="sn"></span><span class="sidenote">X. Qi et al., “On evaluating the durability of safeguards for open-weight LLMs”, ICLR 2025.</span> and in 2026 researchers broke several of them without any training at all, by prefilling the model’s answer or ablating its refusal direction.<span class="sn"></span><span class="sidenote">Kuo, Smith and Yadav, 2026: on 1–8B models, attack success against fine-tuning defences rose from under 10% to between 16% and 96%.</span></li>
+      <li><b>Not learning the dangerous thing in the first place.</b> Filtering biothreat material out of pretraining data produced models that resisted thousands of steps of adversarial fine-tuning, an order of magnitude better than defences added afterwards, though they can still use that knowledge if you hand it to them in the prompt.<span class="sn"></span><span class="sidenote">K. O’Brien et al., “Deep ignorance: filtering pretraining data builds tamper-resistant safeguards into open-weight LLMs”, 2025: up to 10,000 steps and 300 million tokens of adversarial fine-tuning.</span> Removing the knowledge afterwards works far less well: fine-tuning on just ten unrelated examples brought back most of what one popular unlearning method had erased.<span class="sn"></span><span class="sidenote">A. Łucki et al., “An adversarial perspective on machine unlearning for AI safety”, 2024.</span></li>
+      <li><b>Measuring the worst case before release.</b> Before releasing gpt-oss in 2025, OpenAI fine-tuned it maliciously itself, to estimate how dangerous a determined attacker could make it. Its conclusion was that such tuning might marginally increase the model’s biological capability but would not substantially advance the frontier.<span class="sn"></span><span class="sidenote">E. Wallace et al. (OpenAI), “Estimating worst-case frontier risks of open-weight LLMs”, August 2025.</span> That should become standard practice.</li>
+      <li><b>The boring layers.</b> Harnesses, agent frameworks and deployment platforms can refuse or log some tasks, whatever the model underneath would do.</li>
+    </ul>
+    <p>None of this is purely technical. It needs the labs that release models, the people who build harnesses, governments and users, and the policy is only beginning. The US government decided in 2024 not to restrict open weights but to monitor them.<span class="sn"></span><span class="sidenote">NTIA, “Dual-use foundation models with widely available model weights”, July 2024.</span> Europe’s AI Act now places obligations on general-purpose models, with lighter rules for open ones unless they pose systemic risk.<span class="sn"></span><span class="sidenote">EU AI Act obligations for general-purpose AI models apply from 2 August 2025.</span> India’s own AI governance guidelines, released in November 2025, take a deliberately light touch (“a separate law to regulate AI is not needed given the current assessment of risks”), encourage “smaller, resource-efficient ‘lightweight’ models”, and say nothing at all about open weights.<span class="sn"></span><span class="sidenote">MeitY, “India AI Governance Guidelines”, November 2025. One of its seven principles is “Innovation over Restraint”.</span> This is one of the problems I’m reading about most seriously, and probably the one where my two lenses agree most strongly.</p>
+
+    <h2>The other last mile: knowledge itself</h2>
+    <p>There’s one more inaccessible layer, and it’s the one I feel most personally: research itself. Most of it sits behind paywalls, in jargon, and in English. A farmer, a schoolteacher or a district official can’t read the paper that might change their work, even when public money paid for it.</p>
+    <p>This is why I like what Saral is doing. It takes a single research paper and turns it into explainer videos, podcasts, slide decks, posters and short reels, in Indian languages, and it’s being used to make one-minute explainers of research funded by ANRF, India’s national research foundation.<span class="sn"></span><span class="sidenote">Saral AI, <a href="https://saral.democratiseresearch.in">saral.democratiseresearch.in</a>.</span> It’s a frugal-stack application in exactly the sense I mean: no new frontier model, just the right system aimed at a real last mile.</p>
+
+    <h2>So what am I doing about it?</h2>
+    <p>Honestly, less than this essay might suggest. I’m a research engineer three months into the job, and I don’t get to choose a country’s AI strategy. But I do get to choose problems, and I’ve been choosing them with this stack in mind:</p>
+    <ul>
+      <li>measuring the knowledge bases that agents compile for themselves, so that models can answer and act on domain knowledge reliably (layer 6);</li>
+      <li>agents and harnesses that improve from very little feedback, because labelled data is a luxury (layers 6 and 7);</li>
+      <li>small models that can genuinely learn a domain’s rules, with plans a person can read before a robot acts on them (layer 7, and eventually 8);</li>
+      <li>and reading, seriously, about how to keep open weights open without making them dangerous.</li>
+    </ul>
+    <p>I also think people like me, who have access to frontier models and the time to use them well, owe it to the place we live to point that access at problems like these, and to open-source what we build wherever we can.</p>
+    <p>If you’re working on any layer of this, especially the unglamorous ones, I’d love to hear from you.</p>
+  </div>
+
+  <footer class="endmatter">
+    <div class="share"><button class="btn" type="button" data-copy>Copy link</button><a class="btn" data-share="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a><a class="btn" data-share="x" href="#" target="_blank" rel="noopener">X</a><a class="btn" data-share="mail" href="#">Email</a></div>
+    <nav class="pn" aria-label="More thoughts"><a href="the-clearing.html"><span>Previous</span>The clearing</a><a class="next" href="two-lenses.html"><span>Next</span>Two lenses</a></nav>
+  </footer>
+</article>
+</main>
+
+<!-- chrome:footer -->
+<footer class="colophon">
+  <span>© <span data-year>2026</span> Krishna · Bangalore</span>
+  <span>This page opens on a live cellular automaton; move across it. <a href="../thoughts/simple-rules.html">Why?</a></span>
+</footer>
+<!-- /chrome:footer -->
+
+</div>
+<script src="../assets/automata.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
